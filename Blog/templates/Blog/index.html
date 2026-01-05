@@ -1,0 +1,115 @@
+{% extends "base_blog.html" %}
+{% load static %}
+
+
+{% block titleWebsite %}
+main page
+{% endblock titleWebsite %}
+
+{% block loadstatics %}
+<link rel="stylesheet" href="{% static "Blog/css/style.css" %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.min.js"></script>
+{% endblock loadstatics %}
+
+{% block subheader %}
+{% comment %} <div class="card">
+    {% if messages %}
+<ul class="messages">
+    {% for every_msg in messages %}
+        {% if every_msg.tags == "success" %}
+        <li class="success-li">{{ every_msg }}</li>
+        {% elif every_msg.tags == "info" %}
+      
+            <script>
+                Swal.fire({
+                    title: "Good job!",
+                    text: "You clicked the button!",
+                    icon: "success"
+                  });
+            </script>
+        {% else %}
+        <li class="error-li">{{every_msg}}</li>
+        {% endif %}
+    
+    {% endfor %}
+</ul>
+{% endif %} {% endcomment %}
+
+<section id="welcome">
+    <header>
+        <img src="{% static "Blog/Images/logo.png" %}" alt="">
+        <h2>MFT BLOG Posts</h2>
+    </header>
+    <p>My name is Behnam and I'm Teaching Python for Everyone</p>
+</section>
+{% endblock subheader %}
+
+{% block content %}
+    <h2>Latest Posts</h2>
+    <section id="latest-posts">
+        
+        <ul>
+            {% for every_post in all_posts  %}
+            <li>
+               
+                    <article>
+                        <a href="{% url "single_post" every_post.id %}">
+                          
+                            <img src="{{every_post.image.url}}" alt="">
+                            
+                            <div>
+                                <h3>{{every_post.title}}</h3>
+                                <span>{{every_post.date}}</span>
+                                <div id="view-by-click">
+                                    <i class="fa fa-eye" style="font-size:24px; color: rgb(34, 3, 3);"></i>
+                                    <small>{{every_post.view}}</small>
+                                </div>
+                                <p>{{every_post.content}}</p>
+    
+                            </div>
+                        </a>
+                    </article>
+              
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% block JSload %}
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == "success" %}
+                    <script>  
+                        Swal.fire({
+                        title: "Message System !",
+                        text: "{{message}}",
+                        icon: "success",
+                        timer: 1500
+                        });
+                    </script>
+                {% elif message.tags == "info" %}
+                    <script>  
+                        Swal.fire({
+                        title: "Message System !",
+                        text: "{{message}}",
+                        icon: "info",
+                        timer: 1500
+                        });
+                    </script>
+
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endblock JSload %}
+
+
+
+    
+
+
+    
+
+{% endblock content %}
+

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>مهارت‌های من</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Vazirmatn, sans-serif;
+      background-color: #f9f9f9;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0077cc;
+      margin-bottom: 30px;
+    }
+
+    .skill-item {
+      margin-bottom: 25px;
+    }
+
+    .skill-label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .progress-bar {
+      background-color: #eee;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 25px;
+    }
+
+    .progress-fill {
+      background-color: #0077cc;
+      color: white;
+      height: 100%;
+      padding: 5px 10px;
+      font-size: 0.9em;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: fillBar 2s ease-out forwards;
+      width: 0;
+    }
+
+    @keyframes fillBar {
+      from { width: 0; }
+      to { width: var(--target-width); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>مهارت‌های من</h2>
+
+    {% for skill in skills %}
+      <div class="skill-item">
+        <span class="skill-label">{{ skill.title }}</span>
+        <div class="progress-bar">
+          <div class="progress-fill" style="--target-width: {{ skill.percentage }}%;">
+            {{ skill.percentage }}%
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>هیچ مهارتی ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #50E3C2, #4A90E2);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .signup-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4A90E2;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #357ABD;
+    }
+    .switch {
+      margin-top: 15px;
+      color: #555;
+      font-size: 0.9em;
+    }
+    .switch a {
+      color: #4A90E2;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-box">
+    <h2>Sign Up</h2>
+
+   
+    <form method="POST" action="{% url 'signup_user' %}">
+      {% csrf_token %}
+      <input type="text" name="phoneNumber" placeholder="Phone Number" required>
+      <input type="password" name="PASSWORD" placeholder="Password" required>
+      <input type="password" name="PASSWORD-confirm" placeholder="Confirm Password" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="switch">
+      Already have an account? <a href="{% url 'login_user' %}">Sign In</a>
+    </div>
+  </div>
+
+
+  <script>
+  {% if messages %}
+    {% for message in messages %}
+      Swal.fire({
+        icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% else %}info{% endif %}",
+        title: "{{ message.tags|title }}",
+        text: "{{ message }}",
+      });
+    {% endfor %}
+  {% endif %}
+  </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+{% extends "base_blog.html" %}
+{% load static %}
+
+{% block titleWebsite %}
+Detail Of Post
+{% endblock titleWebsite %}
+
+{% block loadstatics %}
+<link rel="stylesheet" href="{% static "Blog/css/style.css" %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static "Blog/css/blog-detail.css" %}">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+    <style>
+ 
+    
+        .form-container {
+          position: relative;
+          width: 730px;
+        
+        }
+    
+        .blurred-form {
+          filter: blur(4px);
+          pointer-events: none;
+          opacity: 0.5;
+        }
+    
+        .card {
+          background: #fff;
+          padding: 25px;
+          border-radius: 10px;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    
+        .header h2 {
+          margin: 0 0 10px;
+          font-size: 20px;
+        }
+    
+        .header small {
+          color: #666;
+          font-size: 14px;
+        }
+    
+        .form-group {
+          margin-bottom: 15px;
+        }
+    
+        .form-control {
+          width: 100%;
+          padding: 10px;
+          font-size: 15px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          resize: none;
+        }
+    
+        .btn {
+          background-color: #007bff;
+          color: #fff;
+          padding: 10px 0;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 16px;
+        }
+    
+        .btn:disabled {
+          background-color: #aaa;
+        }
+    
+        .overlay-message {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #333;
+          font-size: 1.4em;
+          font-weight: bold;
+          background: rgba(255, 255, 255, 0.7);
+          border-radius: 10px;
+          pointer-events: none;
+          text-align: center;
+        }
+      </style>
+{% endblock loadstatics %}
+
+{% block subheader %}
+<section id="welcome">
+    <header>
+        <img src="{% static 'Blog/Images/logo.png' %}" alt="Blog Logo">
+        <h2>{{ blog.title }}</h2>
+    </header>
+    <p>نوشته‌شده توسط بهنام علم در تاریخ ماماسیتا</p>
+</section>
+
+{% endblock subheader %}
+
+{% block content %}
+<div id="main-content" class="blog-page">
+    <div class="container">
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class="card single_post">
+                    <div class="body">
+                        <div class="img-post">
+                            <img class="d-block img-fluid" src="{{post_detail.image.url}}" alt="First slide">
+                        </div>
+                        <h3><a href="blog-details.html">{{post_detail.title}}</a></h3>
+                        <p>{{post_detail.content}}</p>
+                    </div>                        
+                </div>
+                <div class="card">
+                        <div class="header">
+                            <h2>Comments 3</h2>
+                        </div>
+                        <div class="body">
+                            <ul class="comment-reply list-unstyled">
+                                <li class="row clearfix">
+                                    <div class="icon-box col-md-2 col-4"><img class="img-fluid img-thumbnail" src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="Awesome Image"></div>
+                                    <div class="text-box col-md-10 col-8 p-l-0 p-r0">
+                                        <h5 class="m-b-0">Gigi Hadid </h5>
+                                        <p>Why are there so many tutorials on how to decouple WordPress? how fast and easy it is to get it running (and keep it running!) and its massive ecosystem. </p>
+                                        <ul class="list-inline">
+                                            <li><a href="javascript:void(0);">Mar 09 2018</a></li>
+                                            <li><a href="javascript:void(0);">Reply</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="row clearfix">
+                                    <div class="icon-box col-md-2 col-4"><img class="img-fluid img-thumbnail" src="https://bootdey.com/img/Content/avatar/avatar3.png" alt="Awesome Image"></div>
+                                    <div class="text-box col-md-10 col-8 p-l-0 p-r0">
+                                        <h5 class="m-b-0">Christian Louboutin</h5>
+                                        <p>Great tutorial but few issues with it? If i try open post i get following errors. Please can you help me?</p>
+                                        <ul class="list-inline">
+                                            <li><a href="javascript:void(0);">Mar 12 2018</a></li>
+                                            <li><a href="javascript:void(0);">Reply</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li class="row clearfix">
+                                    <div class="icon-box col-md-2 col-4"><img class="img-fluid img-thumbnail" src="https://bootdey.com/img/Content/avatar/avatar4.png" alt="Awesome Image"></div>
+                                    <div class="text-box col-md-10 col-8 p-l-0 p-r0">
+                                        <h5 class="m-b-0">Kendall Jenner</h5>
+                                        <p>Very nice and informative article. In all the years I've done small and side-projects as a freelancer, I've ran into a few problems here and there.</p>
+                                        <ul class="list-inline">
+                                            <li><a href="javascript:void(0);">Mar 20 2018</a></li>
+                                            <li><a href="javascript:void(0);">Reply</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+                            </ul>                                        
+                        </div>
+                    </div>
+                    {% if user.is_authenticated %}
+                   
+                        <div class="card">
+                            <div class="header">
+                                <h2>Submit a comment now <small>Your email address will not be published. Required fields are marked*</small></h2>
+                            </div>
+                            <div class="body">
+                                <div class="comment-form">
+                                    <form class="row clearfix" action="{% url "submit_comment" %}" method="post">
+                                        {% csrf_token %}
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Your Name" name="fullname">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Phone Number" value="{{user.username}}"  name="phonenumber">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <textarea rows="4" class="form-control" placeholder="Please type what you want..."></textarea name="comment_input">
+                                            </div>
+                                            <button type="submit" class="btn btn-block btn-primary">SUBMIT</button>
+                                        </div>                                
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                 
+                    {% else %}
+                    <div class="form-container">
+                        <form class="blurred-form">
+                          <div class="card">
+                            <div class="header">
+                              <h2>Submit a comment now 
+                                <small>Your email address will not be published. Required fields are marked *</small>
+                              </h2>
+                            </div>
+                            <div class="body">
+                              <div class="comment-form">
+                                <div class="row clearfix">
+                                  <div class="col-sm-12">
+                                    <div class="form-group">
+                                      <input type="text" class="form-control" placeholder="Your Name">
+                                    </div>
+                                  </div>
+                                  <div class="col-sm-12">
+                                    <div class="form-group">
+                                      <input type="text" class="form-control" placeholder="Email Address">
+                                    </div>
+                                  </div>
+                                  <div class="col-sm-12">
+                                    <div class="form-group">
+                                      <textarea rows="4" class="form-control no-resize" placeholder="Please type what you want..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-block btn-primary" disabled>SUBMIT</button>
+                                  </div>                                
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </form>
+                        <div class="overlay-message">
+                          please first  &nbsp;<a href="">login</a>&nbsp; and you can submit a comment 
+                        </div>
+                      </div>
+                    {% endif %}
+                    
+             
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="body search">
+                        <div class="input-group m-b-0">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-search"></i></span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Search...">                                    
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Categories</h2>
+                    </div>
+                    <div class="body widget">
+                        <ul class="list-unstyled categories-clouds m-b-0">
+                            <li><a href="javascript:void(0);">{{post_detail.category.category}}</a></li>
+                            
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Popular Posts</h2>                        
+                    </div>
+                    <div class="body widget popular-post">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                {% for every_post in max_views  %}
+                                {% if every_post.slug %}
+                                <div class="single_post">
+                                    <p class="m-b-0">{{every_post.title}}</p>
+                                    <span>{{every_post.date_publish}}</span>
+                                    <div class="img-post">
+                                        <img src="{{every_post.image.url}}" alt="Awesome Image">                                        
+                                    </div>                                            
+                                </div>
+                                {% endif %}
+                                {% endfor %}
+                        
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Instagram Post</h2>
+                    </div>
+                    <div class="body widget">
+                        <ul class="list-unstyled instagram-plugin m-b-0">
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="https://www.bootdey.com/image/100x100/87CEFA/000000" alt="image description"></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Email Newsletter <small>Get our products/news earlier than others, let’s get in touch.</small></h2>
+                    </div>
+                    <div class="body widget newsletter">                        
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Enter Email">
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="icon-paper-plane"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+{% endblock content %}
+{% block JSload %}
+<script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript">
+
+</script>
+
+{% endblock JSload %}
+
+
+
+
+

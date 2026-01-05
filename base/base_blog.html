@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titleWebsite %}{% endblock titleWebsite %}</title>
+    <link rel="stylesheet" href="{% static "Blog/css/style.css" %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
+<style>
+		
+
+    .card-footer{
+        background-color: #747373;
+    }
+    .login-link{
+        color: #111111;
+    }
+    .login-link:hover{
+        color: #dddddd;
+    }
+    a{
+        color: #111111;
+    }
+    
+
+    a {
+        color: black;
+      }
+      
+      .messages {
+        list-style-type: none;
+        padding: 0;
+        margin: 10px 0;
+        max-width: 400px;
+      }
+      
+      .messages .success-li {
+        background-color: #28a745; /* سبز موفقیت */
+        color: white;
+        padding: 12px 20px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        transition: background-color 0.3s ease;
+        cursor: default;
+      }
+      
+      .messages .success-li:hover {
+        background-color: #218838; /* سبز تیره‌تر هنگام هاور */
+      }
+      
+      .messages .error-li {
+        background-color: #dc3545; /* قرمز خطا */
+        color: white;
+        padding: 12px 20px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        transition: background-color 0.3s ease;
+        cursor: default;
+      }
+      
+      .messages .error-li:hover {
+        background-color: #c82333; /* قرمز تیره‌تر هنگام هاور */
+      }
+      
+
+</style>
+    {% block loadstatics %}{% endblock loadstatics %}
+</head>
+<body>
+    <header id="main-navigation">
+        <h1>MFT Blog</h1>
+        <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar">
+    <div class="container-fluid">
+      
+      <!-- دکمه همبرگری -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu" aria-expanded="false" aria-label="باز کردن منو">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <!-- آیتم‌های منو -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url "posts" %}">All Posts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url "home" %}">return to home</a>
+          </li>
+         
+          
+          {% if user.is_authenticated %}
+          <!-- Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">
+               <i class="fa-regular fa-user"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Dashbaord </a></li>
+              <li><a class="dropdown-item" href="#">My Profile</a></li>
+              <li><a class="dropdown-item" href="{% url "logout_user" %}"> Log Out </a></li>
+            </ul>
+          </li>
+          
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url "login_user" %}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url "signup_user" %}">SignUp</a>
+          </li>
+          {% endif %}
+
+  
+          <li class="nav-item">
+            <a class="nav-link" href="#">About Site </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contact Us </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+    </header>
+    {% block subheader %}{% endblock subheader %}
+    {% block content %}{% endblock content %}
+    <footer>
+        <p>Make With Love By MFTPLUS</p>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.min.js"></script>
+    {% block JSload %}{% endblock JSload %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
